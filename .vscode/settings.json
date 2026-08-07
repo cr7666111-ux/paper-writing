@@ -1,0 +1,13 @@
+{
+  "python.defaultInterpreterPath": "D:\\anaconda3\\envs\\paperlab\\python.exe",
+  "jupyter.jupyterServerType": "local",
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "files.eol": "\n",
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  }
+}

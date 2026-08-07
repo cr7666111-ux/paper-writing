@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start local JupyterLab",
+      "type": "shell",
+      "command": "${env:WINDIR}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\start_jupyter_local.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check AutoDL connection",
+      "type": "shell",
+      "command": "${env:WINDIR}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\remote_check_autodl.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Sync project to AutoDL",
+      "type": "shell",
+      "command": "${env:WINDIR}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\sync_to_autodl.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
