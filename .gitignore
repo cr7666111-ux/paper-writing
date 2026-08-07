@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+.matplotlib/
+.ipython/
+.ssh_runtime/
+
+# Large data and model artifacts
+data/raw/*
+data/processed/*
+checkpoints/
+models/
+model_cache/
+hf_cache/
+wandb/
+runs/
+
+# Logs and temporary files
+logs/*
+tmp/
+*.log
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!logs/.gitkeep

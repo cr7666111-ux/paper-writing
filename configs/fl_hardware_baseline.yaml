@@ -1,0 +1,67 @@
+project: fl_hardware
+seed: 20260803
+
+simulation:
+  framework: flower
+  dataset: cifar10
+  num_clients: 50
+  sampled_clients_per_round: 10
+  rounds: 100
+  local_epochs: 1
+  non_iid:
+    method: dirichlet
+    alpha: 0.3
+
+models:
+  - name: tiny_cnn
+    width_mult: 0.5
+  - name: mobilenetv3_small
+    width_mult: 0.75
+  - name: mobilenetv3_small
+    width_mult: 1.0
+
+device_profiles:
+  - name: low_end
+    relative_compute: 0.25
+    memory_gb: 2
+    bandwidth_mbps: 10
+    energy_scale: 1.4
+  - name: mid_end
+    relative_compute: 0.6
+    memory_gb: 4
+    bandwidth_mbps: 30
+    energy_scale: 1.0
+  - name: high_end
+    relative_compute: 1.0
+    memory_gb: 8
+    bandwidth_mbps: 80
+    energy_scale: 0.8
+  - name: npu_like
+    relative_compute: 1.4
+    memory_gb: 6
+    bandwidth_mbps: 50
+    energy_scale: 0.6
+
+baselines:
+  - fedavg
+  - fedprox
+  - random_client_selection
+  - data_size_client_selection
+
+method:
+  name: hardware_aware_model_client_cooptimization
+  client_selection: hardware_and_data_aware
+  model_assignment: width_or_quantization_by_device
+  aggregation: weighted_with_distillation_optional
+
+metrics:
+  accuracy: [top1, top5]
+  convergence: [rounds_to_target_acc]
+  system: [estimated_round_time_s, communication_mb, estimated_energy]
+  fairness: [low_end_participation_rate, per_profile_accuracy_gap]
+
+output:
+  log_dir: logs/fl_hardware
+  table_dir: results/tables
+  figure_dir: results/figures
+

@@ -1,0 +1,51 @@
+project: vla_latency
+seed: 20260803
+
+runtime:
+  device: cuda
+  precision: fp16
+  warmup_runs: 10
+  timed_runs: 50
+  record_cuda_memory: true
+
+model_candidates:
+  primary:
+    name: openvla_or_compatible
+    note: "Use 4-bit or 8-bit inference first on 24GB GPUs."
+  fallback:
+    name: vla_like_small_pipeline
+    note: "Small VLM or vision encoder plus policy head for controlled latency experiments."
+
+inputs:
+  image_resolutions:
+    - [224, 224]
+    - [336, 336]
+    - [448, 448]
+  action_chunk_sizes: [1, 4, 8]
+  frame_skip: [1, 2, 4]
+
+methods:
+  - name: fp16_baseline
+    quantization: none
+    dynamic_policy: false
+  - name: int8_baseline
+    quantization: int8
+    dynamic_policy: false
+  - name: four_bit_baseline
+    quantization: 4bit
+    dynamic_policy: false
+  - name: latency_aware_dynamic
+    quantization: adaptive
+    dynamic_policy: true
+    latency_budgets_ms: [50, 100, 200, 500]
+
+metrics:
+  latency: [p50_ms, p95_ms, p99_ms]
+  resource: [gpu_mem_peak_gb, cpu_mem_peak_gb]
+  task: [action_error, trajectory_deviation, success_proxy]
+
+output:
+  log_dir: logs/vla_latency
+  table_dir: results/tables
+  figure_dir: results/figures
+
